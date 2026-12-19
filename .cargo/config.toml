@@ -1,0 +1,4 @@
+# New Apple ld versions can emit an unaligned LINKEDIT string pool for
+# dynamic_lookup cdylibs; macOS 27 dyld rejects those images.
+[target.'cfg(target_os = "macos")']
+rustflags = ["-C", "link-arg=-Wl,-fixup_chains"]
