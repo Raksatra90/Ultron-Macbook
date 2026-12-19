@@ -31,6 +31,7 @@ jobs:
           LATEST_RELEASE=$(git tag --list 'v[0-9]*' --merged HEAD \
             | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
           if [[ -z "$LATEST_RELEASE" ]]; then
+            echo "should_tag=false" >> "$GITHUB_OUTPUT"
             echo "::notice::No release tag (vX.Y.Z) is reachable from HEAD; skipping automatic development tagging until the first release."
             exit 0
           fi
@@ -42,12 +43,14 @@ jobs:
           BUILD=$(git rev-list --count HEAD)
           VERSION="${MAJOR}.${MINOR}.${NEXT_PATCH}.dev${BUILD}"
           TAG="v${VERSION}"
+          echo "should_tag=true" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "Computed ${TAG} (base=${BASE})"
 
       - name: Create and push tag
         id: tag
+        if: steps.version.outputs.should_tag == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
