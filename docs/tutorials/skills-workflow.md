@@ -1,11 +1,11 @@
 ---
 title: Skills Workflow
-description: End-to-end tutorial — install skills, use them with an agent, discover patterns from traces, and optimize with DSPy
+description: End-to-end tutorial — install skills, use them with an agent, discover patterns from traces, and optimize with GEPA
 ---
 
 # Skills Workflow Tutorial
 
-This tutorial walks through the complete skills lifecycle: installing skills from public sources, using them with a local agent, discovering patterns from trace history, and optimizing skill descriptions with DSPy. By the end you will have a working skills setup that improves over time.
+This tutorial walks through the complete skills lifecycle: installing skills from public sources, using them with a local agent, discovering patterns from trace history, and optimizing skill descriptions with GEPA. By the end you will have a working skills setup that improves over time.
 
 !!! note "Before you begin"
     This tutorial assumes Ultron is installed with Ollama running and a model available (e.g., `qwen3.5:9b`). If you have not completed setup yet, start with the [Quick Start guide](../getting-started/quickstart.md).
@@ -165,7 +165,7 @@ Discovered skills land in `~/.openjarvis/skills/discovered/` and automatically a
 
 Discovery requires recurring sequences of at least two tool calls. `--min-outcome 0` includes new traces that have not yet been scored.
 
-## Step 7: Optimize Skills with DSPy
+## Step 7: Optimize Skills with GEPA
 
 Once you have enough traces (at least 3-5 per skill), run the optimizer:
 
@@ -173,11 +173,15 @@ Once you have enough traces (at least 3-5 per skill), run the optimizer:
 # Preview what would be optimized
 ultron optimize skills --dry-run --min-traces 3
 
-# Run DSPy optimization
-ultron optimize skills --policy dspy --min-traces 3
+# Install the supported optional optimizer and run it
+uv sync --extra learning-gepa
+ultron optimize skills --policy gepa --min-traces 3
 ```
 
 This produces overlay files at `~/.openjarvis/learning/skills/<skill-name>/optimized.toml` with improved descriptions and few-shot examples extracted from your best traces.
+
+The DSPy extra is temporarily unavailable because its transitive `orjson`
+dependency has unresolved security advisories.
 
 Inspect what was produced:
 
@@ -197,7 +201,9 @@ Run a quick benchmark to see if skills + optimization actually help:
 ultron bench skills --max-samples 5 --seeds 42
 ```
 
-This runs the PinchBench benchmark in four conditions (no skills, skills on, DSPy-optimized, GEPA-optimized) and produces a markdown report at `docs/superpowers/results/`.
+This runs the PinchBench benchmark in four conditions (no skills, skills on,
+an existing DSPy overlay if present, and GEPA-optimized) and produces a
+markdown report at `docs/superpowers/results/`.
 
 ## Step 9: Configure Auto-Import and Auto-Optimization
 
@@ -215,7 +221,7 @@ auto_update = true
 
 [learning.skills]
 auto_optimize = true
-optimizer = "dspy"
+optimizer = "gepa"
 min_traces_per_skill = 20
 ```
 
@@ -230,7 +236,7 @@ Now skills are automatically synced from Hermes on session start, and the optimi
 | **Creating skills** | Wrote a `SKILL.md` with YAML frontmatter and markdown instructions |
 | **Generating traces** | Enabled tracing and ran skill-using queries to populate the trace store |
 | **Discovering patterns** | `ultron skill discover` — mined traces for recurring tool sequences |
-| **Optimizing skills** | `ultron optimize skills --policy dspy` — improved descriptions + few-shot examples |
+| **Optimizing skills** | `ultron optimize skills --policy gepa` — improved descriptions + few-shot examples |
 | **Benchmarking** | `ultron bench skills` — measured the impact across 4 conditions |
 | **Auto configuration** | Added `[skills]` and `[learning.skills]` config sections |
 

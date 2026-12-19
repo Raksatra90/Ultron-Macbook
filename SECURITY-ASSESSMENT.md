@@ -83,9 +83,10 @@ Pre-publish secret scan of every tracked file:
 ## 5. Scan outputs
 
 - **`npm audit`** (frontend, production deps): **0 vulnerabilities**.
-- **`pip-audit`** (1,700+ locked backend deps): 2 packages flagged.
+- **`pip-audit`** (locked backend deps): the previously reported `diskcache`
+  and `orjson` advisories were removed from the supported dependency set by
+  dropping the DSPy and OpenHands SDK extras. The remaining finding is:
   - `setuptools 80.10.2` (PYSEC-2026-3447, GHSA-xmj3-9gf7-h52w): affects building sdists and installing malicious wheels. Build-time only; not reachable from the running app. Fix: bump to ≥ 84.1.0 once dependents drop `pkg_resources`.
-  - `diskcache 5.6.3` (PYSEC-2026-2447): pickle-based cache. Only exploitable by someone who can already write to the local cache directory. No upstream fix yet.
 - **`bandit`** (medium+ severity, medium+ confidence): 0 findings in the Ultron assistant modules (`ultron_*`, `assistant_tools`, `pc_control`, `browser_control`, `desktop_control`, `bugbounty`, `ultron_voice`). The upstream framework hits are expected patterns: `exec` inside the sandboxed REPL and eval scorers, Hugging Face downloads without a pinned revision (research/eval code), and SQL built from fixed column lists.
 - **`nuclei`** vs `127.0.0.1:8000` / `:5173`: **0 critical/high/medium/low**, 12 informational (exposed `/docs`, `/redoc`, `/openapi.json`; missing security headers; tech fingerprinting).
 
@@ -94,7 +95,7 @@ Pre-publish secret scan of every tracked file:
 ## 6. Prioritized remediation
 
 1. **(Low)** Gate `/docs` `/redoc` off by default and add security headers (CSP, X-Frame-Options, X-Content-Type-Options).
-2. **(Low)** Bump `setuptools` when the dependency tree allows; watch `diskcache` for a fix.
+2. **(Low)** Bump `setuptools` when the dependency tree allows.
 3. **(Low)** Add `pip-audit` + `npm audit` to CI.
 4. **(Nice-to-have)** Per-session rate limit on the API if you ever bind beyond localhost.
 

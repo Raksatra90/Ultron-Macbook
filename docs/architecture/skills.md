@@ -121,7 +121,7 @@ Sidecar storage for optimization output at `~/.openjarvis/learning/skills/<name>
 ```toml
 [optimized]
 skill_name = "research-and-summarize"
-optimizer = "dspy"
+optimizer = "gepa"
 optimized_at = "2026-04-08T14:30:00Z"
 trace_count = 47
 description = "An optimized description"

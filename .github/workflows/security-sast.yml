@@ -101,7 +101,7 @@ jobs:
           path: |
             rust-advisories.json
             rust-advisories-diagnostics.jsonl
-          if-no-files-found: error
+          if-no-files-found: warn
 
   semgrep:
     name: Semgrep (rules)

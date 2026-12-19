@@ -343,7 +343,9 @@ result = agent.run("Summarize this document", context=ctx)
 A thin wrapper around the real `openhands-sdk` package for AI-driven software development tasks. Extends `BaseAgent` directly (does not use `ToolUsingAgent` since tool management is handled by the SDK).
 
 !!! warning "Optional dependency"
-    This agent requires the `openhands-sdk` package (`uv sync --extra openhands`). The SDK requires Python 3.12+.
+    The `openhands-sdk` package is not included in the supported dependency set
+    because its transitive `orjson` dependency has unresolved security
+    advisories. The SDK requires Python 3.12+.
 
 How it works:
 

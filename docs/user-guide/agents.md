@@ -11,7 +11,7 @@ Agents are the agentic logic layer of Ultron. They determine how a query is proc
 | `NativeReActAgent`  | `native_react`    | Yes             | Yes        | Thought-Action-Observation loop              |
 | `NativeOpenHandsAgent` | `native_openhands` | Yes          | Yes        | CodeAct-style code execution + tool calls    |
 | `RLMAgent`          | `rlm`             | Yes             | Yes        | Recursive LM with persistent REPL            |
-| `OpenHandsAgent`    | `openhands`       | No              | Yes        | Wraps real openhands-sdk                     |
+| `OpenHandsAgent`    | `openhands`       | No              | Yes        | Wraps real openhands-sdk (dependency not bundled) |
 | `ClaudeCodeAgent`   | `claude_code`     | No              | Yes        | Claude Agent SDK via Node.js subprocess       |
 | `OpenCodeAgent`     | `opencode`        | No              | Yes        | [opencode](https://opencode.ai) coding agent on your local engine |
 | `OperativeAgent`    | `operative`       | Yes             | Yes        | Persistent scheduled agent with state management |
@@ -324,7 +324,9 @@ The `OpenHandsAgent` wraps the real `openhands-sdk` package for AI-driven softwa
 **When to use:** For software development tasks (debugging, code editing, test fixing) where the OpenHands SDK provides a full development agent runtime.
 
 !!! warning "Optional dependency"
-    Requires `openhands-sdk` (`uv sync --extra openhands`) and Python 3.12+.
+    `openhands-sdk` is not included in the supported dependency set because its
+    transitive `orjson` dependency has unresolved security advisories. The agent
+    raises `ImportError` when the SDK is unavailable. Python 3.12+ is required.
 
 ---
 

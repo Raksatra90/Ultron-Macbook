@@ -20,12 +20,22 @@ class TestOptimizeSkillsCommand:
             def list_traces(self, *, limit: int = 100, **kwargs):
                 return []
 
-        with patch(
-            "ultron.cli.optimize_cmd._get_trace_store",
-            return_value=_EmptyStore(),
+        with (
+            patch(
+                "ultron.cli.optimize_cmd._get_trace_store",
+                return_value=_EmptyStore(),
+            ),
+            patch(
+                "ultron.learning.agents.skill_optimizer.SkillOptimizer"
+            ) as optimizer_class,
         ):
+            optimizer_class.return_value._bucket_traces_by_skill.return_value = {}
             result = CliRunner().invoke(cli, ["optimize", "skills", "--dry-run"])
             assert result.exit_code == 0
+            optimizer_class.assert_called_once_with(
+                min_traces_per_skill=20,
+                optimizer="gepa",
+            )
 
     def test_optimize_runs_with_mocked_optimizer(self, tmp_path: Path) -> None:
         from ultron.core.types import StepType, Trace, TraceStep

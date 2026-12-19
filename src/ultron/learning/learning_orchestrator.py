@@ -224,7 +224,7 @@ class LearningOrchestrator:
         self,
         *,
         auto_optimize: bool = False,
-        optimizer: str = "dspy",
+        optimizer: str = "gepa",
         min_traces_per_skill: int = 20,
     ) -> Optional[dict]:
         """Optionally run the skill optimizer.

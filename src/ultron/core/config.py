@@ -798,7 +798,7 @@ class SkillsLearningConfig:
     """Configuration for the skills learning loop (Plan 2A)."""
 
     auto_optimize: bool = False  # opt in via config
-    optimizer: str = "dspy"  # "dspy" or "gepa"
+    optimizer: str = "gepa"
     min_traces_per_skill: int = 20
     optimization_interval_seconds: int = 86400
     overlay_dir: str = field(

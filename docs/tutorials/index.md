@@ -48,7 +48,7 @@ Hands-on guides that walk through building real applications with Ultron. Each t
 
     ---
 
-    Install skills from Hermes Agent, use them with a local agent, discover patterns from traces, optimize with DSPy, and benchmark the impact — the complete skills lifecycle.
+    Install skills from Hermes Agent, use them with a local agent, discover patterns from traces, optimize with GEPA, and benchmark the impact — the complete skills lifecycle.
 
     [:octicons-arrow-right-24: Get started](skills-workflow.md)
 

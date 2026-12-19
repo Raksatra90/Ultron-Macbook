@@ -597,7 +597,7 @@ Controls the automatic optimization of skill descriptions and few-shot examples 
 ```toml
 [learning.skills]
 auto_optimize = false
-optimizer = "dspy"
+optimizer = "gepa"
 min_traces_per_skill = 20
 optimization_interval_seconds = 86400
 overlay_dir = "~/.openjarvis/learning/skills/"
@@ -606,7 +606,7 @@ overlay_dir = "~/.openjarvis/learning/skills/"
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `auto_optimize` | bool | `false` | Whether to run skill optimization automatically after each learning cycle. |
-| `optimizer` | string | `"dspy"` | Optimization policy: `"dspy"` (bootstrap few-shot) or `"gepa"` (evolutionary). |
+| `optimizer` | string | `"gepa"` | Optimization policy: `"gepa"` (evolutionary). Install the `learning-gepa` extra to use it. The DSPy extra is temporarily unavailable because its transitive `orjson` dependency has unresolved security advisories. |
 | `min_traces_per_skill` | int | `20` | Minimum trace count for a skill to be eligible for optimization. |
 | `optimization_interval_seconds` | int | `86400` | Run optimization at most once per this interval (default: once per day). |
 | `overlay_dir` | string | `~/.openjarvis/learning/skills/` | Where optimized skill overlays are stored. |

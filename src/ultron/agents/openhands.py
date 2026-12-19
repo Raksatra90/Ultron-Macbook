@@ -1,6 +1,7 @@
 """OpenHandsAgent -- wraps the real openhands-sdk for AI-driven development.
 
-Requires the ``openhands-sdk`` package (``uv sync --extra openhands``).
+The ``openhands-sdk`` dependency is not bundled as a project extra while its
+transitive dependency advisories remain unresolved.
 For the native CodeAct-style agent, see :mod:`ultron.agents.native_openhands`.
 """
 
@@ -73,8 +74,8 @@ class OpenHandsAgent(BaseAgent):
             )
         except ImportError:
             raise ImportError(
-                "OpenHandsAgent requires the openhands-sdk package. "
-                "Install it with: uv sync --extra openhands"
+                "OpenHandsAgent requires the openhands-sdk package, which is not "
+                "included in the project's supported dependency set."
             ) from None
 
         self._emit_turn_start(input)

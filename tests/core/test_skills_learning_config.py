@@ -10,7 +10,7 @@ class TestSkillsLearningConfig:
     def test_defaults(self):
         cfg = SkillsLearningConfig()
         assert cfg.auto_optimize is False
-        assert cfg.optimizer == "dspy"
+        assert cfg.optimizer == "gepa"
         assert cfg.min_traces_per_skill == 20
         assert cfg.optimization_interval_seconds == 86400
         # overlay_dir now resolves under the env-aware Ultron root (#462),

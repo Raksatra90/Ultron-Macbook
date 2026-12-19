@@ -434,7 +434,7 @@ def optimize_personal(action: str, workflow: str, trials: int) -> None:
     "--policy",
     "-p",
     type=click.Choice(["dspy", "gepa"]),
-    default="dspy",
+    default="gepa",
     show_default=True,
     help="Optimization policy to use.",
 )

@@ -64,7 +64,9 @@ class DSPyAgentOptimizer:
             return {
                 "status": "error",
                 "reason": (
-                    "dspy not installed (pip install 'openjarvis[learning-dspy]')"
+                    "dspy not installed; the DSPy integration is not included in "
+                    "the project's supported dependency set while its transitive "
+                    "dependency advisories remain unresolved"
                 ),
             }
 

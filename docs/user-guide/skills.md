@@ -255,16 +255,13 @@ Discovered skills land in `~/.openjarvis/skills/discovered/` and automatically a
 
 ## Skill Optimization
 
-### Optimizing with DSPy or GEPA
+### Optimizing with GEPA
 
 The skills learning loop uses your trace history to optimize skill descriptions and extract few-shot examples:
 
 ```bash
 # Preview what would be optimized
 ultron optimize skills --dry-run
-
-# Run DSPy optimization
-ultron optimize skills --policy dspy --min-traces 3
 
 # Run GEPA evolutionary optimization
 ultron optimize skills --policy gepa --min-traces 3
@@ -275,14 +272,18 @@ ultron skill show-overlay research-and-summarize
 
 Optimization results are stored as sidecar overlays at `~/.openjarvis/learning/skills/<skill-name>/optimized.toml`. They override the skill's description and add few-shot examples to the agent's system prompt. The original skill files are never modified.
 
+The DSPy integration is not included in the supported dependency set because
+its transitive `orjson` dependency has unresolved security advisories. GEPA
+remains available through the `learning-gepa` extra.
+
 ### Auto-Optimization
 
 Enable automatic optimization in config:
 
 ```toml
 [learning.skills]
-auto_optimize = false       # set to true to enable
-optimizer = "dspy"          # "dspy" or "gepa"
+auto_optimize = false             # opt in to automatic optimization
+optimizer = "gepa"                # install the learning-gepa extra to enable it
 min_traces_per_skill = 20
 ```
 
@@ -300,16 +301,15 @@ ultron bench skills
 ultron bench skills --max-samples 5 --seeds 42
 
 # Single condition
-ultron bench skills --condition skills_optimized_dspy
+ultron bench skills --condition skills_optimized_gepa
 ```
 
-The four benchmark conditions are:
+The supported benchmark conditions are:
 
 | Condition | What it tests |
 |---|---|
 | `no_skills` | Skills disabled (control) |
 | `skills_on` | Skills enabled, no optimization |
-| `skills_optimized_dspy` | DSPy-optimized overlays |
 | `skills_optimized_gepa` | GEPA-optimized overlays |
 
 Results are written to `docs/superpowers/results/pinchbench-skills-eval-{date}.md` with a summary table, per-task breakdown, deltas, and skill invocation counts.
@@ -392,7 +392,7 @@ auto_update = true                # pull latest on sync
 ```toml
 [learning.skills]
 auto_optimize = false             # opt-in automatic optimization
-optimizer = "dspy"                # "dspy" or "gepa"
+optimizer = "gepa"                # install the learning-gepa extra to enable it
 min_traces_per_skill = 20         # minimum traces before optimizing
 optimization_interval_seconds = 86400  # at most once per day
 overlay_dir = "~/.openjarvis/learning/skills/"
@@ -421,5 +421,5 @@ When the same skill name exists in multiple locations, closest scope wins:
 | `ultron skill search <query>` | Search the skill index |
 | `ultron skill discover [--dry-run]` | Mine traces for recurring tool patterns |
 | `ultron skill show-overlay <name>` | Inspect optimization output for a skill |
-| `ultron optimize skills [--policy dspy\|gepa]` | Optimize skill descriptions + few-shot examples |
+| `ultron optimize skills [--policy gepa]` | Optimize skill descriptions + few-shot examples |
 | `ultron bench skills [--condition C]` | Run the PinchBench skills benchmark |

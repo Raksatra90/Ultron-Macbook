@@ -29,11 +29,11 @@ exception when its package is patched; do not renew it without reviewing the
 remaining risk.
 
 The runtime-related exceptions currently cover the Linux GTK3 GLib iterator
-issue, Setuptools build/legacy-installer paths constrained by upstream GPU
-packaging, and DiskCache. The Ultron DSPy optimizer disables disk caching
-before use; its waiver is invalid if another package starts using DiskCache or
-the validated DSPy version changes. Five other entries are upstream
-maintenance-only notices. None is a blanket exception for future advisories.
+issue and Setuptools build/legacy-installer paths constrained by upstream GPU
+packaging. Five other entries are upstream maintenance-only notices. The
+DSPy and OpenHands SDK extras are excluded from the supported dependency set
+while their transitive `orjson` advisories remain unpatched. None is a blanket
+exception for future advisories.
 
 ## Repository merge enforcement
 

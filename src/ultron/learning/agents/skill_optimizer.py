@@ -62,7 +62,7 @@ class SkillOptimizer:
         self,
         *,
         min_traces_per_skill: int = 20,
-        optimizer: str = "dspy",
+        optimizer: str = "gepa",
     ) -> None:
         self._min_traces = min_traces_per_skill
         self._optimizer = optimizer

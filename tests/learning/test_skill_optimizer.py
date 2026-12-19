@@ -126,7 +126,7 @@ class TestSkillOptimizerOptimize:
 
         monkeypatch.setattr(SkillOptimizer, "_run_dspy", fake_run)
 
-        optimizer = SkillOptimizer(min_traces_per_skill=10)
+        optimizer = SkillOptimizer(optimizer="dspy", min_traces_per_skill=10)
         results = optimizer.optimize(store, mgr, overlay_dir=tmp_path / "overlays")
 
         assert results["research-skill"].status == "optimized"
@@ -169,7 +169,7 @@ class TestSkillOptimizerOptimize:
 
         monkeypatch.setattr(DSPyAgentOptimizer, "optimize", fake_optimize)
         overlay_dir = tmp_path / "overlays"
-        result = SkillOptimizer(min_traces_per_skill=1).optimize(
+        result = SkillOptimizer(optimizer="dspy", min_traces_per_skill=1).optimize(
             store, manager, overlay_dir=overlay_dir
         )
 
